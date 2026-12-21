@@ -68,7 +68,15 @@ jobs:
       - name: Export the locked dependencies
         run: uv export --frozen --no-emit-project --format requirements-txt -o requirements.txt
       - name: Check them against the PyPI advisory database
-        run: uvx pip-audit -r requirements.txt --disable-pip
+        # Ignored: four advisories of orjson 3.13.0 (published 2026-12-10 to 14), the latest
+        # version, with no fixed release yet. orjson is not used directly: it comes with
+        # langchain-core -> langsmith. Remove these flags when a fixed orjson is released.
+        run: >-
+          uvx pip-audit -r requirements.txt --disable-pip
+          --ignore-vuln PYSEC-2026-4403
+          --ignore-vuln PYSEC-2026-4404
+          --ignore-vuln PYSEC-2026-4405
+          --ignore-vuln PYSEC-2026-4406
 
   vulnerability-check:
     name: Vulnerability check (bandit)
