@@ -19,7 +19,7 @@
 
 Proof of concept of a **multi-agent team** that receives a natural-language
 instruction (e.g. *"analyzes the data in the traffic and enriches it with
-cost_segmentation"*), loads Parquet datasets through DuckDB, discovers how to
+cust_segmentation"*), loads Parquet datasets through DuckDB, discovers how to
 join them, cleans them, builds features and runs unsupervised ML to find
 anomalies and patterns, **without ever putting the data into the LLM context**.
 The result is a report of validated findings with their evidence.
@@ -157,9 +157,9 @@ columns or domain.
 uv run jellybean generate-data --with-readme
 
 # 2. Run the team (interactive: the control points ask you in the console)
-uv run jellybean run "analyzes the data in the traffic and enriches it with cost_segmentation"
+uv run jellybean run "analyzes the data in the traffic and enriches it with cust_segmentation"
 #    unattended: always takes the recommended option
-uv run jellybean run "analyzes the data in the traffic and enriches it with cost_segmentation" --auto-approve
+uv run jellybean run "analyzes the data in the traffic and enriches it with cust_segmentation" --auto-approve
 
 # 3. Read the report, evaluate against the ground truth
 uv run jellybean report <run_id> --show
